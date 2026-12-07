@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATRIX IN ACTION | Matematika Kelas XI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <?!= include('style'); ?>
+</head>
+<body>
+
+  <!-- TOP HEADER / NAVBAR -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">[M]</div>
+        <div>
+          <span class="brand-title">MATRIX IN ACTION</span>
+          <span class="brand-sub">Matematika Kelas XI SMA</span>
+        </div>
+      </div>
+      <div class="student-badge" id="studentBadge" style="display: none;">
+        <span id="badgeName">Siswa</span> • <span id="badgeClass">XI</span>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS (Muncul setelah mulai belajar) -->
+    <nav class="nav-tabs" id="mainNav" style="display: none;">
+      <button class="nav-btn active" data-target="sec-tujuan">🎯 Tujuan</button>
+      <button class="nav-btn" data-target="sec-materi">📚 Materi</button>
+      <button class="nav-btn" data-target="sec-simulasi">🎛️ Simulasi</button>
+      <button class="nav-btn" data-target="sec-game">🎮 Permainan</button>
+      <button class="nav-btn" data-target="sec-kuis">📝 Kuis (15)</button>
+      <button class="nav-btn" data-target="sec-refleksi">💭 Refleksi</button>
+      <button class="nav-btn" data-target="sec-penutup">🏆 Hasil</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================== -->
+    <!-- A. HALAMAN PEMBUKA                         -->
+    <!-- ========================================== -->
+    <section id="sec-pembuka" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-visual">
+          <div class="matrix-illustration">
+            <div class="bracket left">[</div>
+            <div class="matrix-grid-demo">
+              <span>☕ 12</span><span>🥐 8</span>
+              <span>🧃 15</span><span>🥪 10</span>
+            </div>
+            <div class="bracket right">]</div>
+          </div>
+          <span class="pill-tag">Kurikulum Merdeka • Fase F</span>
+        </div>
+
+        <div class="hero-content">
+          <h1>MATRIX IN ACTION:<br><span class="highlight">Matematika dalam Kehidupan Sehari-hari</span></h1>
+          <p class="hero-desc">
+            Pernahkah kamu bertanya bagaimana kasir minimarket, manajer gudang, atau aplikasi belanja online mengatur ribuan data barang dengan rapi? Jawabannya ada pada <strong>Matriks</strong>!
+          </p>
+
+          <form id="formIdentitas" class="identity-box">
+            <h3>👋 Isi Identitas Sebelum Mulai</h3>
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap Peserta Didik</label>
+              <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso" required>
+            </div>
+            <div class="form-group">
+              <label for="inputKelas">Kelas</label>
+              <select id="inputKelas" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="XI-1">XI-1 / XI IPA 1</option>
+                <option value="XI-2">XI-2 / XI IPA 2</option>
+                <option value="XI-3">XI-3 / XI IPA 3</option>
+                <option value="XI-4">XI-4 / XI IPS 1</option>
+                <option value="XI-5">XI-5 / XI IPS 2</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">
+              MULAI BELAJAR 🚀
+            </button>
+          </form>
+
+          <div class="hero-footer-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="bukaModalRekap()">
+              📊 Lihat Rekap Hasil Kelas
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- B. TUJUAN PEMBELAJARAN                     -->
+    <!-- ========================================== -->
+    <section id="sec-tujuan" class="page-section">
+      <div class="section-header">
+        <span class="step-badge">Bagian 1</span>
+        <h2>Tujuan Pembelajaran</h2>
+        <p>Setelah menyelesaikan seluruh aktivitas pada media ini, kamu diharapkan mampu:</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="goal-card">
+          <div class="goal-num">01</div>
+          <div>
+            <h4>Memahami Konsep Matriks</h4>
+            <p>Memahami bagaimana susunan bilangan berbentuk persegi panjang (baris dan kolom) merepresentasikan informasi nyata.</p>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">02</div>
+          <div>
+            <h4>Mengidentifikasi Masalah</h4>
+            <p>Mengenali berbagai situasi dan data di lingkungan sekitar yang dapat disederhanakan ke dalam bentuk matriks.</p>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">03</div>
+          <div>
+            <h4>Menyajikan Data ke Matriks</h4>
+            <p>Mengubah data tabel dari konteks kehidupan sehari-hari menjadi notasi matriks beserta ordo dan elemennya secara tepat.</p>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">04</div>
+          <div>
+            <h4>Menyelesaikan Masalah</h4>
+            <p>Menerapkan operasi dasar matriks (penjumlahan, pengurangan, perkalian skalar) untuk memecahkan masalah sehari-hari.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <div>
+          <strong>📖 Bahan Bacaan Tambahan (Google Docs)</strong>
+          <p>Unduh atau baca modul ringkasan materi PDF/Google Docs dari guru untuk referensi belajar mandiri.</p>
+        </div>
+        <!-- GANTI TAUTAN DI BAWAH INI DENGAN LINK GOOGLE DOCS ANDA -->
+        <a id="linkGoogleDocs" href="https://docs.google.com" target="_blank" rel="noopener" class="btn btn-secondary">
+          Buka Materi Google Docs ↗
+        </a>
+      </div>
+
+      <div class="nav-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="navigasiKe('sec-materi')">Lanjut ke Materi Pembelajaran →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- C. MATERI PEMBELAJARAN (6 KONTEKS NYATA)   -->
+    <!-- ========================================== -->
+    <section id="sec-materi" class="page-section">
+      <div class="section-header">
+        <span class="step-badge">Bagian 2</span>
+        <h2>Penerapan Matriks dalam Kehidupan Nyata</h2>
+        <p>Pilih salah satu dari 6 studi kasus di bawah untuk melihat bagaimana tabel data diubah menjadi matriks.</p>
+      </div>
+
+      <div class="concept-box">
+        <strong>Ingat Kuncinya:</strong> Matriks adalah susunan bilangan yang diatur menurut <strong>Baris</strong> (mendatar / horizontal) dan <strong>Kolom</strong> (tegak / vertikal) di dalam tanda kurung biasa <code>( )</code> atau kurung siku <code>[ ]</code>. Ukuran matriks disebut <strong>Ordo (Baris × Kolom)</strong>.
+      </div>
+
+      <!-- Tab Selector untuk 6 Contoh Materi -->
+      <div class="materi-selector" id="materiTabs">
+        <button class="m-tab active" data-index="0">🏪 1. Penjualan Toko</button>
+        <button class="m-tab" data-index="1">🏫 2. Data Siswa</button>
+        <button class="m-tab" data-index="2">📦 3. Stok Gudang</button>
+        <button class="m-tab" data-index="3">🍜 4. Pesanan Kantin</button>
+        <button class="m-tab" data-index="4">🏭 5. Produksi Pabrik</button>
+        <button class="m-tab" data-index="5">💰 6. Keuangan</button>
+      </div>
+
+      <!-- Kontainer Dinamis Materi -->
+      <div id="materiDisplay" class="materi-card"></div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="navigasiKe('sec-tujuan')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="navigasiKe('sec-simulasi')">Lanjut ke Simulasi Interaktif →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- D. SIMULASI INTERAKTIF                     -->
+    <!-- ========================================== -->
+    <section id="sec-simulasi" class="page-section">
+      <div class="section-header">
+        <span class="step-badge">Bagian 3</span>
+        <h2>Simulasi Interaktif: Data Penjualan Kantin</h2>
+        <p>Ubah angka pada tabel penjualan minuman di kantin sekolah selama 3 hari, dan amati perubahan matriks secara langsung!</p>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Panel Kiri: Tabel Input -->
+        <div class="card">
+          <div class="card-title-row">
+            <h3>📊 Tabel Penjualan Minuman (Cup)</h3>
+            <button type="button" class="btn btn-sm btn-outline" onclick="acakDataSimulasi()">🎲 Acak Data</button>
+          </div>
+          <p class="small-muted">Klik dan ubah angka di dalam sel tabel di bawah ini:</p>
+
+          <div class="table-responsive">
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>Jenis Minuman \ Hari</th>
+                  <th>Senin (Kolom 1)</th>
+                  <th>Selasa (Kolom 2)</th>
+                  <th>Rabu (Kolom 3)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Es Teh Manis</strong> <span class="tag-row">Baris 1</span></td>
+                  <td><input type="number" class="sim-input" data-r="0" data-c="0" value="25" min="0" max="999"></td>
+                  <td><input type="number" class="sim-input" data-r="0" data-c="1" value="30" min="0" max="999"></td>
+                  <td><input type="number" class="sim-input" data-r="0" data-c="2" value="28" min="0" max="999"></td>
+                </tr>
+                <tr>
+                  <td><strong>Jus Jeruk</strong> <span class="tag-row">Baris 2</span></td>
+                  <td><input type="number" class="sim-input" data-r="1" data-c="0" value="15" min="0" max="999"></td>
+                  <td><input type="number" class="sim-input" data-r="1" data-c="1" value="18" min="0" max="999"></td>
+                  <td><input type="number" class="sim-input" data-r="1" data-c="2" value="22" min="0" max="999"></td>
+                </tr>
+                <tr>
+                  <td><strong>Kopi Susu</strong> <span class="tag-row">Baris 3</span></td>
+                  <td><input type="number" class="sim-input" data-r="2" data-c="0" value="12" min="0" max="999"></td>
+                  <td><input type="number" class="sim-input" data-r="2" data-c="1" value="20" min="0" max="999"></td>
+                  <td><input type="number" class="sim-input" data-r="2" data-c="2" value="16" min="0" max="999"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-inspector">
+            <label>🔍 Sorot & Cek Elemen Matriks <code>A<sub>ij</sub></code>:</label>
+            <div class="inspector-controls">
+              <select id="selBaris">
+                <option value="0">Baris 1 (Es Teh Manis)</option>
+                <option value="1">Baris 2 (Jus Jeruk)</option>
+                <option value="2">Baris 3 (Kopi Susu)</option>
+              </select>
+              <select id="selKolom">
+                <option value="0">Kolom 1 (Senin)</option>
+                <option value="1">Kolom 2 (Selasa)</option>
+                <option value="2">Kolom 3 (Rabu)</option>
+              </select>
+            </div>
+            <div id="inspectorOutput" class="inspector-result"></div>
+          </div>
+        </div>
+
+        <!-- Panel Kanan: Visualisasi Matriks & Grafik -->
+        <div class="card">
+          <h3>🧮 Representasi Matriks A (Ordo 3 × 3)</h3>
+          <p class="small-muted">Arahkan kursor atau klik elemen matriks untuk melihat maknanya.</p>
+
+          <div class="matrix-live-wrapper">
+            <span class="matrix-name">A =</span>
+            <div class="matrix-bracket-box">
+              <div class="matrix-live-grid" id="liveMatrixGrid"></div>
+            </div>
+          </div>
+
+          <div class="sim-summary-box" id="simSummaryBox"></div>
+
+          <h4 style="margin-top: 16px;">📈 Visualisasi Total Penjualan per Hari (Jumlah Kolom)</h4>
+          <div class="bar-chart-container" id="simBarChart"></div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="navigasiKe('sec-materi')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="navigasiKe('sec-game')">Lanjut ke Permainan Edukatif →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- E. AKTIVITAS DAN PERMAINAN EDUKATIF        -->
+    <!-- ========================================== -->
+    <section id="sec-game" class="page-section">
+      <div class="section-header">
+        <span class="step-badge">Bagian 4</span>
+        <h2>Arena Tantangan Matriks</h2>
+        <p>Selesaikan 5 misi interaktif berikut untuk menguji ketajamanmu membaca dan menyusun matriks! Skor Game: <strong id="gameScoreDisplay">0</strong> / 100</p>
+      </div>
+
+      <!-- MISI 1: Drag & Drop Pasangkan Kasus dengan Matriks -->
+      <div class="card game-box">
+        <div class="game-header">
+          <span class="mission-badge">Misi 1 (20 Poin)</span>
+          <h3>Pasangkan Studi Kasus dengan Bentuk Matriksnya</h3>
+        </div>
+        <p class="small-muted">Seret (atau klik lalu klik kotak tujuan) bentuk matriks di bawah ke studi kasus yang sesuai!</p>
+
+        <div class="dnd-pool" id="dndPool">
+          <div class="dnd-item" draggable="true" data-match="kasus-b">
+            Matriks B = <span class="mini-mat">[ 40 &nbsp; 35 ]<br>[ 20 &nbsp; 50 ]</span>
+          </div>
+          <div class="dnd-item" draggable="true" data-match="kasus-a">
+            Matriks A = <span class="mini-mat">[ 15 &nbsp; 20 &nbsp; 10 ]</span>
+          </div>
+          <div class="dnd-item" draggable="true" data-match="kasus-c">
+            Matriks C = <span class="mini-mat">[ 100 ]<br>[ 150 ]<br>[ 200 ]</span>
+          </div>
+        </div>
+
+        <div class="dnd-targets">
+          <div class="dnd-dropzone" data-target="kasus-a">
+            <p><strong>Kasus 1:</strong> Jumlah roti terjual di 1 toko selama 3 hari berturut-turut (Senin 15, Selasa 20, Rabu 10).</p>
+            <div class="drop-slot">Letakkan Matriks di sini</div>
+          </div>
+          <div class="dnd-dropzone" data-target="kasus-b">
+            <p><strong>Kasus 2:</strong> Stok baju ukuran M & L di Gudang Utara (40, 35) dan Gudang Selatan (20, 50).</p>
+            <div class="drop-slot">Letakkan Matriks di sini</div>
+          </div>
+          <div class="dnd-dropzone" data-target="kasus-c">
+            <p><strong>Kasus 3:</strong> Daftar harga 3 jenis paket sarapan (Paket A, B, C) pada 1 daftar menu kantin.</p>
+            <div class="drop-slot">Letakkan Matriks di sini</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="cekMisi1()">Periksa Misi 1</button>
+        <div id="fbMisi1" class="feedback-msg"></div>
+      </div>
+
+      <!-- MISI 2: Tebak Posisi Elemen Matriks -->
+      <div class="card game-box">
+        <div class="game-header">
+          <span class="mission-badge">Misi 2 (20 Poin)</span>
+          <h3>Tebak Posisi Elemen Matriks</h3>
+        </div>
+        <p>Perhatikan Matriks Pengeluaran Mingguan (dalam ribu rupiah) berikut:</p>
+        <div class="matrix-static">
+          P = <div class="m-bracket">[ <span>50</span> <span>35</span> <span>20</span> ; <span>45</span> <span>40</span> <span>25</span> ]</div>
+          <small>(Baris 1: Minggu I, Baris 2: Minggu II | Kolom 1: Makan, Kolom 2: Transport, Kolom 3: Kuota)</small>
+        </div>
+        <p><strong>Pertanyaan:</strong> Klik langsung pada angka yang merupakan elemen <strong>P<sub>23</sub></strong> (Pengeluaran Kuota pada Minggu II)!</p>
+        <div class="clickable-matrix" id="misi2Grid">
+          <button type="button" class="m-cell-btn" data-val="50">50</button>
+          <button type="button" class="m-cell-btn" data-val="35">35</button>
+          <button type="button" class="m-cell-btn" data-val="20">20</button>
+          <button type="button" class="m-cell-btn" data-val="45">45</button>
+          <button type="button" class="m-cell-btn" data-val="40">40</button>
+          <button type="button" class="m-cell-btn" data-val="25">25</button>
+        </div>
+        <div id="fbMisi2" class="feedback-msg"></div>
+      </div>
+
+      <!-- MISI 3: Menentukan Baris dan Kolom (Ordo) -->
+      <div class="card game-box">
+        <div class="game-header">
+          <span class="mission-badge">Misi 3 (20 Poin)</span>
+          <h3>Menentukan Jumlah Baris dan Kolom</h3>
+        </div>
+        <p>Sebuah pabrik sepatu mencatat hasil produksi <strong>4 jenis sepatu</strong> (Sneakers, Pantofel, Sandal, Olahraga) selama <strong>6 hari kerja</strong> (Senin s.d. Sabtu) ke dalam Matriks K (jenis sepatu sebagai baris, hari sebagai kolom).</p>
+        <div class="inline-form">
+          <label>Jumlah Baris: <input type="number" id="misi3Baris" placeholder="?" min="1" max="20"></label>
+          <label>Jumlah Kolom: <input type="number" id="misi3Kolom" placeholder="?" min="1" max="20"></label>
+          <button type="button" class="btn btn-primary btn-sm" onclick="cekMisi3()">Cek Jawaban</button>
+        </div>
+        <div id="fbMisi3" class="feedback-msg"></div>
+      </div>
+
+      <!-- MISI 4: Menyusun Data ke dalam Matriks -->
+      <div class="card game-box">
+        <div class="game-header">
+          <span class="mission-badge">Misi 4 (20 Poin)</span>
+          <h3>Susun Data Pesanan Kantin ke Matriks</h3>
+        </div>
+        <p>Catatan pesanan meja kantin: <strong>Meja 1</strong> memesan 3 Bakso dan 2 Es Jeruk. <strong>Meja 2</strong> memesan 1 Bakso dan 4 Es Jeruk. Lengkapi Matriks M (Baris = Meja, Kolom = Menu):</p>
+        <div class="matrix-input-box">
+          <span>M = [</span>
+          <div class="m-inputs-2x2">
+            <input type="number" id="m4_11" placeholder="M11">
+            <input type="number" id="m4_12" placeholder="M12">
+            <input type="number" id="m4_21" placeholder="M21">
+            <input type="number" id="m4_22" placeholder="M22">
+          </div>
+          <span>]</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="cekMisi4()">Periksa Susunan Matriks</button>
+        <div id="fbMisi4" class="feedback-msg"></div>
+      </div>
+
+      <!-- MISI 5: Tantangan Pemecahan Masalah -->
+      <div class="card game-box">
+        <div class="game-header">
+          <span class="mission-badge">Misi 5 (20 Poin)</span>
+          <h3>Tantangan Stok Akhir Gudang</h3>
+        </div>
+        <p>Stok awal laptop di Toko A dan B adalah <code>S = [ 30  25 ]</code>. Hari ini terjual sebanyak <code>J = [ 12  10 ]</code>. Berapa sisa stok laptop di <strong>Toko B</strong>?</p>
+        <div class="inline-form">
+          <input type="number" id="misi5Jawab" placeholder="Masukkan sisa stok Toko B">
+          <button type="button" class="btn btn-primary btn-sm" onclick="cekMisi5()">Kirim Jawaban</button>
+        </div>
+        <div id="fbMisi5" class="feedback-msg"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="navigasiKe('sec-simulasi')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="navigasiKe('sec-kuis')">Lanjut ke Kuis Interaktif (15 Soal) →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- F. KUIS INTERAKTIF (15 SOAL)               -->
+    <!-- ========================================== -->
+    <section id="sec-kuis" class="page-section">
+      <div class="section-header">
+        <span class="step-badge">Bagian 5</span>
+        <h2>Kuis Evaluasi Penerapan Matriks</h2>
+        <p>Jawablah 15 soal pilihan ganda berikut (Mudah, Sedang, dan HOTS). Setiap jawaban langsung menampilkan pembahasan!</p>
+      </div>
+
+      <div class="quiz-status-bar">
+        <span>Terjawab: <strong id="quizAnsweredCount">0</strong> / 15</span>
+        <span>Skor Sementara: <strong id="quizLiveScore">0</strong></span>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div id="quizSummaryCard" class="card summary-result-card" style="display: none;">
+        <h3>🎉 Hasil Kuis Kamu</h3>
+        <div class="score-grid">
+          <div class="score-box">
+            <span class="score-label">Nilai Akhir</span>
+            <span class="score-val" id="resNilaiAkhir">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Benar</span>
+            <span class="score-val text-green" id="resBenar">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Salah</span>
+            <span class="score-val text-red" id="resSalah">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Predikat</span>
+            <span class="score-val" id="resPredikat">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="navigasiKe('sec-game')">← Sebelumnya</button>
+        <button class="btn btn-primary" onclick="navigasiKe('sec-refleksi')">Lanjut ke Refleksi Pembelajaran →</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- G. REFLEKSI PEMBELAJARAN                   -->
+    <!-- ========================================== -->
+    <section id="sec-refleksi" class="page-section">
+      <div class="section-header">
+        <span class="step-badge">Bagian 6</span>
+        <h2>Refleksi Pembelajaran</h2>
+        <p>Tuliskan pemahamanmu setelah mempelajari penerapan matriks. Jawabanmu akan dikirim bersama nilai ke rekap guru.</p>
+      </div>
+
+      <form id="formRefleksi" class="card">
+        <div class="form-group">
+          <label for="ref1">1. Apa hal baru yang kamu pelajari hari ini tentang matriks?</label>
+          <textarea id="ref1" rows="3" placeholder="Tuliskan jawabanmu di sini..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ref2">2. Bagaimana matriks membantu menyajikan data kehidupan sehari-hari?</label>
+          <textarea id="ref2" rows="3" placeholder="Jelaskan pendapatmu..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ref3">3. Apa manfaat mempelajari matriks dalam kehidupan nyata atau cita-citamu?</label>
+          <textarea id="ref3" rows="3" placeholder="Tuliskan contoh manfaatnya..." required></textarea>
+        </div>
+
+        <button type="submit" id="btnKirimHasil" class="btn btn-primary btn-lg btn-block">
+          📤 Kirim Hasil & Selesaikan Pembelajaran
+        </button>
+        <div id="statusKirim" class="feedback-msg" style="margin-top: 12px;"></div>
+      </form>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="navigasiKe('sec-kuis')">← Sebelumnya</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- H. HALAMAN PENUTUP                         -->
+    <!-- ========================================== -->
+    <section id="sec-penutup" class="page-section">
+      <div class="closing-card">
+        <div class="trophy-icon">🏆</div>
+        <h2>Terima Kasih Telah Belajar Hari Ini!</h2>
+        <p class="closing-sub">Hebat, <strong id="finalNama">Peserta Didik</strong> (<span id="finalKelas">Kelas XI</span>)! Kamu telah menyelesaikan seluruh rangkaian pembelajaran interaktif <strong>MATRIX IN ACTION</strong>.</p>
+
+        <div class="final-report-box">
+          <div class="report-item">
+            <span>Nilai Kuis Akhir</span>
+            <strong id="finalNilaiKuis">0</strong>
+          </div>
+          <div class="report-item">
+            <span>Skor Permainan</span>
+            <strong id="finalSkorGame">0</strong>
+          </div>
+          <div class="report-item">
+            <span>Predikat Belajar</span>
+            <strong id="finalPredikat">Belum Selesai</strong>
+          </div>
+        </div>
+
+        <blockquote class="motivation-quote">
+          "Matematika bukan sekadar angka di atas kertas, melainkan bahasa terstruktur untuk memahami dan menata dunia nyata. Teruslah berlatih dan jangan pernah takut mencoba!"
+        </blockquote>
+
+        <div class="closing-actions">
+          <button type="button" class="btn btn-secondary" onclick="bukaModalRekap()">📊 Lihat Rekap Hasil Kelas</button>
+          <button type="button" class="btn btn-primary" onclick="ulangPembelajaran()">🔄 Ulangi Pembelajaran</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL REKAP HASIL PEMBELAJARAN -->
+  <div id="modalRekap" class="modal-overlay" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📊 Rekap Hasil Pembelajaran Kelas</h3>
+        <button type="button" class="close-modal" onclick="tutupModalRekap()">✕</button>
+      </div>
+      <div class="modal-body" id="rekapBody">
+        <p>Memuat data dari Google Spreadsheet...</p>
+      </div>
+    </div>
+  </div>
+
+  <?!= include('script'); ?>
+</body>
+</html>
